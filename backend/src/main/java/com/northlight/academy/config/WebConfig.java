@@ -32,13 +32,8 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addViewController("/")
-                .setViewName("forward:/index.html");
-
         registry.addViewController("/{path:[a-zA-Z0-9_-]+}")
-                .setViewName("forward:/index.html");
-
-        registry.addViewController("/**/{path:[a-zA-Z0-9_-]+}")
                 .setViewName("forward:/index.html");
     }
 }
+
